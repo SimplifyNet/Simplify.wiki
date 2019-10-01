@@ -2,7 +2,10 @@
 	"cSpell.words": [
 		"Ncrontab",
 		"Parameterless",
+		"SMTP",
+		"Serializer",
 		"appsettings",
+		"localizable",
 		"nuget"
 	]
 }
