@@ -2,6 +2,8 @@
 
 Decouples users and frameworks (that are based on Simplify.DI) from dependency on [IOC containers](https://en.wikipedia.org/wiki/Inversion_of_control). Instead of that, they will only depend on Simplify.DI interface.
 
+Disciplines and unifies dependencies registration, verification and objects creation.
+
 Provides `DIContainer.Current` ambient context as centralized IOC container.
 Provides unified Interface for creation IOC container providers (wrappers) for IOC container frameworks.
 
