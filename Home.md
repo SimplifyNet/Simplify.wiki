@@ -2,7 +2,7 @@
 
 ## Dependency Injection
 
-* [Simplify.DI](https://github.com/SimplifyNet/Simplify/wiki/Simplify.DI) - A common interface for IOC containers. Decouples users and frameworks (that are based on Simplify.DI) from dependency on IOC containers.
+* [Simplify.DI](https://github.com/SimplifyNet/Simplify/wiki/Simplify.DI) - A common interface for IOC containers. Decouples users and frameworks (that are based on Simplify.DI) from dependency on IOC containers. Disciplines and unifies dependencies registration, validation and objects creation.
 
 ## Repositories & Databases
 
