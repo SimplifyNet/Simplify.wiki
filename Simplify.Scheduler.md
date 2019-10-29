@@ -165,20 +165,22 @@ static void Main(string[] args)
 ```csharp
 static void Main(string[] args)
 {
-    // Handler creation
+    // Registering in IOC container
+
+    DIContainer.Current.Register<TaskProcessor1>();
+    DIContainer.Current.Register<TaskProcessor2>();
+
+   // Handler creation
     using(var handler = new MultitaskScheduler())
     {
         // Jobs addition
 
         // If configuration section is not specified then 'YourClassName + Settings' section name will be used
-        handler.AddJob<TaskProcessor1>(true);
+        handler.AddJob<TaskProcessor1>();
 
         // Manually specified section name and invoke method name
         handler.AddJob<TaskProcessor1>("TaskProcessor1SecondTaskSettings", "RunTask2");
 
-        // Registering class manually
-
-        DIContainer.Current.Register<TaskProcessor2>();
         handler.AddJob<TaskProcessor2>();
 
         handler.Start(args);
