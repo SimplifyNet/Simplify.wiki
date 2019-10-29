@@ -130,7 +130,7 @@ configuration.InitializeFromConfigMsSql(configSectionName, c => c.Dialect<MsSql2
 ### Example
 
 ```csharp
-var user = session.GetObject(x => x.Name == "FooName");
+var user = session.GetSingleObject(x => x.Name == "FooName");
 var users = session.GetList(x => x.Name.StartWith("A"));
 ```
 
