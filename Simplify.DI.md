@@ -96,7 +96,7 @@ In case of any container mismatches an exception will be thrown, exact type of t
 
 3 type of scopes available:
 
-* PerLifetimeScope (default scope) - only one instance will be created for current lifetime scope
+* PerLifetimeScope (default scope) - only one instance will be created inside opened scope
 * Singleton - only one instance will be created per container
 * Transient - new instance will be created on every Resolve request
 
