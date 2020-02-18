@@ -96,7 +96,7 @@ using(var handler = new SingleTaskScheduler<MyClass>(configuration))
 | Option                    | default value                                                | Description                                                                                                                                  |
 | ------------------------- | ------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------- |
 | CleanupOnTaskFinish       | true                                                         | Execute GC.Collect(); after each "Run" method execution                                                                                      |
-| MaximumParallelTasksCount | 1 (so the only one task of the same job can exist at a time) | The maximum allowed parallel tasks of the same job (the new task will be create in parallel if previous task is not ended execution)ue is: 1 |
+| MaximumParallelTasksCount | 1 (so the only one task of the same job can exist at a time) | The maximum allowed parallel tasks of the same job (the new task will be create in parallel if previous task is not ended execution) |
 
 ## Global exceptions catching which can be thrown when resolving instances by Simplify.DI in handler
 
