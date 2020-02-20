@@ -61,7 +61,7 @@ To choose how to load template use respective `TemplateBuilder` static methods:
 * Loading template from a file: `FromFile("D:\SomeDir\SomeFile.txt")`
 * Loading template from a file located in current assembly directory: `FromLocalFile("SomeFile.txt")`
 * Loading template from current assembly embedded resources by: `FromCurrentAssembly("FilePath.Filename.tpl") or FromCurrentAssembly("FilePath/Filename.tpl")`
-* Loading template from specified assembly embedded resources by: `FromCurrentAssembly("FilePath.Filename.tpl", myAssembly)`
+* Loading template from specified assembly embedded resources by: `FromAssembly("FilePath.Filename.tpl", myAssembly)`
 
 ## Template localization
 
