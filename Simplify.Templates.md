@@ -8,7 +8,7 @@ Available at NuGet as [binary package](https://www.nuget.org/packages/Simplify.T
 
 ## Quick start
 
-Load the template from a file located in a current assembly directory:
+Load the template from a file located in the current assembly directory:
 
 ```csharp
 var tpl = TemplateBuilder
