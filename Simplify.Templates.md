@@ -85,7 +85,7 @@ Localization file `FooTemplate.tpl.de.xml` example:
 <?xml version="1.0" encoding="utf-8"?>`
 <items>
     <item name="LocalizableVariable" value="Test" />
-`</items>
+</items>
 ```
 
 Localization file `FooTemplate.tpl.en.xml` example
@@ -97,7 +97,7 @@ Localization file `FooTemplate.tpl.en.xml` example
     <item name="LocalizableVariable2">
         <a href="#">localizable data default</a>
     </item>
-`</items>
+</items>
 ```
 
 Template file `FooTemplate.tpl` example:
@@ -162,7 +162,7 @@ The `FooLinkItem.tpl.en.xml` file:
 <?xml version="1.0" encoding="utf-8"?>`
 <items>
     <item name="MyLinkLabel" value="My item" />
-`</items>
+</items>
 ```
 
 Building links list:
