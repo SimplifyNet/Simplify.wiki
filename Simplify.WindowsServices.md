@@ -103,7 +103,7 @@ For crontab expression examples [see](https://crontab.guru/)
 
 Multiple crontab expressions can be specified, for example: `30 14 * * *|45 1 * * *|0 12 * * Mon`
 
-[SingleTaskServiceHandler working example](https://github.com/SimplifyNet/Simplify.WindowsServices.Templates/tree/master/templates/MyProject.WindowsService)
+[SingleTaskServiceHandler working example](https://github.com/SimplifyNet/Simplify.ProjectsTemplates/tree/master/templates/MyProject.WindowsService)
 
 ### MyClass.cs
 
