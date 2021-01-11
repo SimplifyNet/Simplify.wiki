@@ -18,3 +18,17 @@ public IServiceProvider ConfigureServices(IServiceCollection services)
     return provider.ServiceProvider;
 }
 ```
+
+or
+
+
+```cs
+public void ConfigureServices(IServiceCollection services)
+{
+    var provider = new MicrosoftDependencyInjectionDIProvider { Services = services };
+
+    DIContainer.Current = provider;
+
+    // Your registrations here (both via services or DIContainer.Current.Register)
+}
+```
