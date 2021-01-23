@@ -2,7 +2,7 @@
 
 	Provides system classes extensions.
 
-| :exclamation:  This package has been moved to Simplify.System package. |
+| :exclamation:  This package content has been moved to Simplify.System package. |
 |-----------------------------------------|
 
 > Available at NuGet as [binary package](https://www.nuget.org/packages/Simplify.Extensions/) and [source package](https://www.nuget.org/packages/Simplify.Extensions.Sources/)
