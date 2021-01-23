@@ -1,6 +1,6 @@
 # Simplify.Resources Documentation
 
-	Provides `StringTable.Entry` ambient context and `ResourcesStringTable`, `IResourcesStringTable` for getting strings from assembly resource files.
+Provides `StringTable.Entry` ambient context and `ResourcesStringTable`, `IResourcesStringTable` for getting strings from assembly resource files.
 
 > Available at NuGet as [binary package](https://www.nuget.org/packages/Simplify.Resources/)
 

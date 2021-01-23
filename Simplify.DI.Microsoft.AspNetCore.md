@@ -1,6 +1,6 @@
 # How to replace 'Simplify.DI.Provider.Microsoft.Extensions.DependencyInjection' internal container with container from AspNetCore application
 
-	This allows us to perform registrations via Simplify.DI keeping original container in AspNetCore application
+This allows us to perform registrations via Simplify.DI keeping original container in AspNetCore application
 
 Install [Simplify.DI.Provider.Microsoft.Extensions.DependencyInjection](https://www.nuget.org/packages/Simplify.DI.Provider.Microsoft.Extensions.DependencyInjection/) nuget package
 

@@ -1,6 +1,6 @@
 # Simplify.Xml Documentation
 
-	Provides XML extension functions and `XmlSerializator`.
+Provides XML extension functions and `XmlSerializator`.
 
 > Available at NuGet as [binary package](https://www.nuget.org/packages/Simplify.Xml/) or [source package](https://www.nuget.org/packages/Simplify.Xml.Sources/)
 

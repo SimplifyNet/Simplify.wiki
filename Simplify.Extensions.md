@@ -1,6 +1,6 @@
 # Simplify.Extensions Documentation
 
-	Provides system classes extensions.
+Provides system classes extensions.
 
 | :exclamation:  This package content has been moved to Simplify.System package. |
 |-----------------------------------------|

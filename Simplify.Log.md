@@ -1,8 +1,8 @@
 # Simplify.Log Documentation
 
-	Provides `ILogger` interface and `Logger` class for file-based log.
+Provides `ILogger` interface and `Logger` class for file-based log.
 
-	With `Logger` you can write messages to a text log, including just some strings or exception data with full stack trace, line numbers and inner exceptions stack traces.
+With `Logger` you can write messages to a text log, including just some strings or exception data with full stack trace, line numbers and inner exceptions stack traces.
 
 > Available at NuGet as [binary package](https://www.nuget.org/packages/Simplify.Log/)
 

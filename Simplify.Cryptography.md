@@ -1,6 +1,6 @@
 Simplify.Cryphography Documentation
 
-	Provides `MD5` class for MD5 cryptography operations.
+Provides `MD5` class for MD5 cryptography operations.
 
 > Available at NuGet as [binary package](https://www.nuget.org/packages/Simplify.Cryptography/)
 
