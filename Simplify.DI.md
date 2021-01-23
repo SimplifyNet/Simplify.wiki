@@ -10,7 +10,7 @@ Provides unified Interface for creation IOC container providers (wrappers) for I
 Using `DIContainer.Current` and respective container provider you can switch between any IOC container without rewriting your code.
 Also as a centralized IOC container you can use it for building, for example, some framework which needs to use constructor injection and at the same time use it by that framework user (example using it in framework: [registration](https://github.com/SimplifyNet/Simplify.Web/blob/master/src/Simplify.Web/Bootstrapper/BaseBootstrapper.cs), [resolving with lifetime scope](https://github.com/SimplifyNet/AcspNet/blob/master/src/AcspNet/Owin/AcspNetOwinMiddleware.cs)).
 
-Available at NuGet as [binary package](https://www.nuget.org/packages/Simplify.DI/)
+> Available at NuGet as [binary package](https://www.nuget.org/packages/Simplify.DI/)
 
 By default `DIContainer.Current` initialized with [`DryIocDIProvider`](https://github.com/SimplifyNet/Simplify/tree/master/src/Simplify.DI/Provider.DryIoc) container provider ([DryIOC](https://bitbucket.org/dadhi/dryioc)).
 

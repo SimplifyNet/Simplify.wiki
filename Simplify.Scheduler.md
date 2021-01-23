@@ -1,12 +1,12 @@
 # Simplify.Scheduler Documentation
 
-_Same as [Simplify.WindowsServices](https://github.com/SimplifyNet/Simplify/wiki/Simplify.WindowsServices) library with removed `Windows Services` support and specifically made for console (docker) execution._
+	_Same as [Simplify.WindowsServices](https://github.com/SimplifyNet/Simplify/wiki/Simplify.WindowsServices) library with removed `Windows Services` support and specifically made for console (docker) execution._
 
-Provides `BasicScheduler`, `SingleTaskScheduler`, `MultitaskScheduler` classes for scheduling.
+	Provides `BasicScheduler`, `SingleTaskScheduler`, `MultitaskScheduler` classes for scheduling.
 
-Allows you to simply create applications which can work on schedule. Every user class instance will be instantiated using [Simplify.DI](https://github.com/SimplifyNet/Simplify/wiki/Simplify.DI) IOC container which provides DI by default for your application.
+	Allows you to simply create applications which can work on schedule. Every user class instance will be instantiated using [Simplify.DI](https://github.com/SimplifyNet/Simplify/wiki/Simplify.DI) IOC container which provides DI by default for your application.
 
-Available at NuGet as [binary package](https://www.nuget.org/packages/Simplify.Scheduler)
+> Available at NuGet as [binary package](https://www.nuget.org/packages/Simplify.Scheduler)
 
 ## Principle of work
 

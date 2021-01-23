@@ -1,8 +1,8 @@
 # Simplify.Mail Documentation
 
-Provides `IMailSender` interface and `MailSender` implementation for simple e-mail sending.
+	Provides `IMailSender` interface and `MailSender` implementation for simple e-mail sending.
 
-Available at NuGet as [binary package](https://www.nuget.org/packages/Simplify.Mail/)
+> Available at NuGet as [binary package](https://www.nuget.org/packages/Simplify.Mail/)
 
 ## Quick Start Usage
 

@@ -1,6 +1,8 @@
-Provides ability to use Simplify.DI as IOC container for WCF services.
+# Simplify.DI.Wcf Documentation
 
-Available at NuGet as [binary package](https://www.nuget.org/packages/Simplify.DI.Wcf/)
+	Provides ability to use Simplify.DI as IOC container for WCF services.
+
+> Available at NuGet as [binary package](https://www.nuget.org/packages/Simplify.DI.Wcf/)
 
 ### Adding Simplify.DI.Wcf to WCF pipeline
 

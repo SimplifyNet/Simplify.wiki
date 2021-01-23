@@ -1,10 +1,10 @@
 # Simplify.Templates Documentation
 
-Provides `ITemplate` interface, `Template` class and `TemplateBuilder` class for working with text templates.
+	Provides `ITemplate` interface, `Template` class and `TemplateBuilder` class for working with text templates.
 
-With `Simplify.Templates` you can easily load text templates, localize them, insert data and get generated result.
+	With `Simplify.Templates` you can easily load text templates, localize them, insert data and get generated result.
 
-Available at NuGet as [binary package](https://www.nuget.org/packages/Simplify.Templates/)
+> Available at NuGet as [binary package](https://www.nuget.org/packages/Simplify.Templates/)
 
 ## Quick start
 

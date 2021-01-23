@@ -1,8 +1,10 @@
-Provides XML extension functions and `XmlSerializator`.
+# Simplify.Xml Documentation
 
-Available at NuGet as [binary package](https://www.nuget.org/packages/Simplify.Xml/) or [source package](https://www.nuget.org/packages/Simplify.Xml.Sources/)
+	Provides XML extension functions and `XmlSerializator`.
 
-### XML extensions
+> Available at NuGet as [binary package](https://www.nuget.org/packages/Simplify.Xml/) or [source package](https://www.nuget.org/packages/Simplify.Xml.Sources/)
+
+## XML extensions
 
 ```csharp
 // Gets the outer XML string of an XElement (inner XML and itself).
@@ -12,7 +14,7 @@ public static string OuterXml(this XElement element);
 public static string InnerXml(this XElement element);
 ```
 
-### XML serializer (XmlSerializator)
+## XML serializer (XmlSerializator)
 
 ```csharp
 // Serializes the specified items list to a XML string.
