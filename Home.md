@@ -19,7 +19,7 @@
 * [Simplify.Log](https://github.com/SimplifyNet/Simplify/wiki/Simplify.Log) - Simple file-based logger.
 * [Simplify.Mail](https://github.com/SimplifyNet/Simplify/wiki/Simplify.Mail) - SMTP mail sender with additional options and configuration.
 * [Simplify.Resources](https://github.com/SimplifyNet/Simplify/wiki/Simplify.Resources) - Package for getting localizable strings from assembly resource files.
-* [Simplify.System](https://github.com/SimplifyNet/Simplify/wiki/Simplify.System) - Classes to get assembly information and ambient context for wrapping `DateTime.Now`, `DateTime.UtcNow`, `DateTime.Today` properties and more.
+* [Simplify.System](https://github.com/SimplifyNet/Simplify/wiki/Simplify.System) - Classes to get assembly information and ambient context for wrapping `DateTime.Now`, `DateTime.UtcNow`, `DateTime.Today` properties, system extensions and more.
 * [Simplify.Templates](https://github.com/SimplifyNet/Simplify/wiki/Simplify.Templates) - Text templates engine with fluent-interfaces, localization and more.
 
 ## Utility
