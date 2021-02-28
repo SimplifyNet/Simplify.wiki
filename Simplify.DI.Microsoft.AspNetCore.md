@@ -25,9 +25,7 @@ or
 ```cs
 public void ConfigureServices(IServiceCollection services)
 {
-    var provider = new MicrosoftDependencyInjectionDIProvider { Services = services };
-
-    DIContainer.Current = provider;
+    DIContainer.Current = new MicrosoftDependencyInjectionDIProvider { Services = services };
 
     // Your registrations here (both via services or DIContainer.Current.Register)
 }
