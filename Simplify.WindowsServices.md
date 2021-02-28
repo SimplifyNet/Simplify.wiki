@@ -32,6 +32,12 @@ Create an initial Simplify.WindowsServices based project:
 dotnet new simplify.windowsservice -n HelloWorld
 ```
 
+Or create an initial Simplify.WindowsServices + work with database based project:
+
+```console
+dotnet new simplify.windowsservicewithdatabase -n HelloWorld
+```
+
 ## BasicServiceHandler
 
 BasicServiceHandler class is best suited for services that run without timers, for example, a TCP server or client.
