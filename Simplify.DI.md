@@ -66,8 +66,8 @@ public class Bar2 : IBar
 
 ```csharp
 // Simple registration
-DIContainer.Current.Register<IBar, Bar>();
-DIContainer.Current.Register<IFoo, Foo>();
+DIContainer.Current.Register<IBar, Bar>()
+	.Register<IFoo, Foo>();
 
 // Registration with delegate
 DIContainer.Current.Register<IBar>(p => new Bar2("test"));
