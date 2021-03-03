@@ -67,7 +67,7 @@ public class Bar2 : IBar
 ```csharp
 // Simple registration
 DIContainer.Current.Register<IBar, Bar>()
-	.Register<IFoo, Foo>();
+    .Register<IFoo, Foo>();
 
 // Registration with delegate
 DIContainer.Current.Register<IBar>(p => new Bar2("test"));
@@ -148,6 +148,44 @@ DIContainer.Current.Register<IBar, Bar>();
 ...
 
 provider.Container.Verify();
+```
+
+## Fluent interfaces example
+
+```csharp
+public static class Program
+{
+    public static void Main(string[] args)
+    {
+        var provider = new DryIocDIProvider();
+
+        provider.RegisterAll()
+            .Verify();
+
+        using var scope = provider.BeginLifetimeScope();
+
+        scope.Resolver.Resolve<IMyService1>().DoWork();
+    }
+
+    private static IDIContainerProvider RegisterAll(this IDIContainerProvider provider)
+    {
+        provider.RegisterServicesGroup1()
+            .RegisterServicesGroup2();
+
+        return provider;
+    }
+
+    private static IDIRegistrator RegisterServicesGroup1(this IDIRegistrator registrator) =>
+        registrator.Register<IMyService1, MyService1>()
+            .Register<IMyService2>(r => new MyService2("string parameter example"))
+            .Register<IMyService3>(r => new MyService3(r.Resolve<IMyService2>()));
+
+    private static IDIRegistrator RegisterServicesGroup2(this IDIRegistrator registrator) =>
+        registrator.Register<IMySettings, MySettings>(LifetimeType.Singleton)
+            .Register<IUsersRepository, UsersRepository>()
+            .Register<IGroupsRepository, GroupsRepository>();
+
+}
 ```
 
 ## Special integrations
