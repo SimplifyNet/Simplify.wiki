@@ -18,6 +18,7 @@ Another container providers available:
 * [Simplify.DI.Provider.SimpleInjector](https://github.com/SimplifyNet/Simplify/tree/master/src/Simplify.DI.Provider.SimpleInjector) ([SimpleInjector](https://simpleinjector.codeplex.com/)), Available at NuGet as [binary package](https://www.nuget.org/packages/Simplify.DI.Provider.SimpleInjector/)
 * [Simplify.DI.Provider.CastleWindsor](https://github.com/SimplifyNet/Simplify/tree/master/src/Simplify.DI.Provider.CastleWindsor) ([CastleWindsor](http://www.castleproject.org/projects/windsor/)), Available at NuGet as [binary package](https://www.nuget.org/packages/Simplify.DI.Provider.CastleWindsor/)
 * [Simplify.DI.Provider.Microsoft.Extensions.DependencyInjection](https://github.com/SimplifyNet/Simplify/tree/master/src/Simplify.DI.Provider.Microsoft.Extensions.DependencyInjection) ([Dependency injection in ASP.NET Core](https://docs.microsoft.com/en-us/aspnet/core/fundamentals/dependency-injection)), Available at NuGet as [binary package](https://www.nuget.org/packages/Simplify.DI.Provider.Microsoft.Extensions.DependencyInjection/)
+* [Simplify.DI.Provider.Autofac](https://github.com/SimplifyNet/Simplify/tree/master/src/Simplify.DI.Provider.Autofac) ([Autofac](https://simpleinjector.codeplex.com/)), Available at NuGet as [binary package](https://www.nuget.org/packages/Simplify.DI.Provider.Autofac/)
 
 Please create an issue, if you want another container provider.
 
