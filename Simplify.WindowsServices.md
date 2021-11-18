@@ -16,6 +16,8 @@ To use Simplify.WindowsServices, you must create a class with the `Run` method i
 * `Run(string serviceName)` if you want to access a service name.
 * `Run(IJobArgs args)` if you want to access a service name or startup parameters.
 
+Run method can be `void` or can return `Task` (can be used for async/await code).
+
 ## Quick start
 
 There is a templates package available at nuget.org for Simplify.WindowsServices.
