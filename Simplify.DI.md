@@ -176,13 +176,13 @@ public static class Program
         return provider;
     }
 
-    private static IDIRegistrator RegisterServicesGroup1(this IDIRegistrator registrator) =>
-        registrator.Register<IMyService1, MyService1>()
+    private static IDIRegistrator RegisterServicesGroup1(this IDIRegistrator registrator) => registrator
+            .Register<IMyService1, MyService1>()
             .Register<IMyService2>(r => new MyService2("string parameter example"))
             .Register<IMyService3>(r => new MyService3(r.Resolve<IMyService2>()));
 
-    private static IDIRegistrator RegisterServicesGroup2(this IDIRegistrator registrator) =>
-        registrator.Register<IMySettings, MySettings>(LifetimeType.Singleton)
+    private static IDIRegistrator RegisterServicesGroup2(this IDIRegistrator registrator) => registrator
+            .Register<IMySettings, MySettings>(LifetimeType.Singleton)
             .Register<IUsersRepository, UsersRepository>()
             .Register<IGroupsRepository, GroupsRepository>();
 
