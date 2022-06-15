@@ -85,7 +85,7 @@ using(var handler = new SingleTaskScheduler<MyClass>(configuration))
 
 ```json
 {
-    "ServiceSettings":
+    "JobSettings":
     {
         "CrontabExpression": "* * * * *",
         "ProcessingInterval: 30
