@@ -115,7 +115,8 @@ namespace MyApp.Database
 | Option Name | Type | Description |
 | :----- | :----- | :-----  |
 | Port | int | Database port number |
-| ShowSql | bool | Executed SQL queries can be displayed in console/(VS output window) by setting `ShowSql` option, default values is `false`|
+| ShowSql | bool | Executed SQL queries can be displayed (in the output specified in the `ShowSqlOutputType` parameter) by setting `ShowSql` option, default values is `false`|
+| ShowSqlOutputType | ShowSqlOutputType | Sets the executed SQL commands output type. Possible values: `Console`, `Trace`. Default value is: `Console`|
 
 ## Custom NHibernate configuration
 
