@@ -39,7 +39,7 @@ namespace MyService
 	{
 		protected void Application_Start(object sender, EventArgs e)
 		{
-			DIContainer.Current.Register<ISomeInterface, ISomeClass>();
+			DIContainer.Current.Register<ISomeInterface, SomeClass>();
 		}
 	}
 }

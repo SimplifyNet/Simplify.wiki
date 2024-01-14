@@ -7,7 +7,7 @@ Disciplines and unifies dependencies registration, verification and objects crea
 Provides `DIContainer.Current` ambient context as centralized IOC container.
 Provides unified Interface for creation IOC container providers (wrappers) for IOC container frameworks.
 
-Using `DIContainer.Current` and respective container provider you can switch between any IOC container without rewriting your code.
+Using `DIContainer.Current` and respective container provider you can switch between any IOC container without rewriting your code and IOC container behavior change.
 Also as a centralized IOC container you can use it for building, for example, some framework which needs to use constructor injection and at the same time use it by that framework user (example using it in framework: [registration](https://github.com/SimplifyNet/Simplify.Web/blob/master/src/Simplify.Web/Bootstrapper/BaseBootstrapper.cs), [resolving with lifetime scope](https://github.com/SimplifyNet/AcspNet/blob/master/src/AcspNet/Owin/AcspNetOwinMiddleware.cs)).
 
 > Available at NuGet as [binary package](https://www.nuget.org/packages/Simplify.DI/)
@@ -176,13 +176,13 @@ public static class Program
         return provider;
     }
 
-    private static IDIRegistrator RegisterServicesGroup1(this IDIRegistrator registrator) =>
-        registrator.Register<IMyService1, MyService1>()
+    private static IDIRegistrator RegisterServicesGroup1(this IDIRegistrator registrator) => registrator
+            .Register<IMyService1, MyService1>()
             .Register<IMyService2>(r => new MyService2("string parameter example"))
             .Register<IMyService3>(r => new MyService3(r.Resolve<IMyService2>()));
 
-    private static IDIRegistrator RegisterServicesGroup2(this IDIRegistrator registrator) =>
-        registrator.Register<IMySettings, MySettings>(LifetimeType.Singleton)
+    private static IDIRegistrator RegisterServicesGroup2(this IDIRegistrator registrator) => registrator
+            .Register<IMySettings, MySettings>(LifetimeType.Singleton)
             .Register<IUsersRepository, UsersRepository>()
             .Register<IGroupsRepository, GroupsRepository>();
 

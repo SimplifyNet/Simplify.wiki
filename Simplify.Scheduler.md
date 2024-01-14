@@ -1,6 +1,6 @@
 # Simplify.Scheduler Documentation
 
-_Same as [Simplify.WindowsServices](https://github.com/SimplifyNet/Simplify/wiki/Simplify.WindowsServices) library with removed `Windows Services` support and specifically made for console (docker) execution._
+_Same as [Simplify.WindowsServices](https://github.com/SimplifyNet/Simplify/wiki/Simplify.WindowsServices) library with removed `Windows Services` dependency and specifically made for console (docker) execution._
 
 Provides `BasicScheduler`, `SingleTaskScheduler`, `MultitaskScheduler` classes for scheduling.
 
@@ -85,7 +85,7 @@ using(var handler = new SingleTaskScheduler<MyClass>(configuration))
 
 ```json
 {
-    "ServiceSettings":
+    "JobSettings":
     {
         "CrontabExpression": "* * * * *",
         "ProcessingInterval: 30
