@@ -1,5 +1,7 @@
 # Simplify.WindowsServices Documentation
 
+> If you are just starting your project it is better for you to use [Simplify.Scheduler](https://github.com/SimplifyNet/Simplify/wiki/Simplify.Scheduler) + [nssm](https://nssm.cc/download) (if you want to host your service on Windows) rather than `Simplify.WindowsServices`
+
 Provides `BasicServiceHandler`, `SingleTaskServiceHandler`, `MultitaskServiceHandler` windows-services base classes, `ServiceInstallerBase` installation base class.
 
 Allows you to simply create and use windows services. Every user class instance will be instantiated using [Simplify.DI](https://github.com/SimplifyNet/Simplify/wiki/Simplify.DI) IOC container which provides DI by default for your windows services.
