@@ -101,7 +101,8 @@ namespace MyApp.Database
 
 | Database type | Method | Comment |
 | :----- | :----- |:----- |
-| Microsoft SQL Server | InitializeFromConfigMsSql | Connection using `System.Data` managed driver |
+| Microsoft SQL Server | InitializeFromConfigMsSql | Connection using `System.Data.SqlClient` (`System.Data` under .NET framework) managed driver |
+| Microsoft SQL Server | InitializeFromConfigMsSqlMicrosoftDriver | Connection using `Microsoft.Data.SqlClient` managed driver |
 | MySQL | InitializeFromConfigMySql | Connection using `MySql.Data` managed driver |
 | PostgreSQL | InitializeFromConfigPostgreSql | Connection using `Npgsql` managed driver |
 | Oracle | InitializeFromConfigOracleOdpNet | Connection using `Oracle.ManagedDataAccess` managed driver (_recommended for Oracle_) |
