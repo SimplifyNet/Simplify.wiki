@@ -12,7 +12,7 @@ Also as a centralized IOC container you can use it for building, for example, so
 
 > Available at NuGet as [binary package](https://www.nuget.org/packages/Simplify.DI/)
 
-By default `DIContainer.Current` initialized with [`DryIocDIProvider`](https://github.com/SimplifyNet/Simplify/tree/master/src/Simplify.DI/Provider.DryIoc) container provider ([DryIOC](https://bitbucket.org/dadhi/dryioc)).
+By default `DIContainer.Current` initialized with [`DryIocDIProvider`](https://github.com/SimplifyNet/Simplify/tree/master/src/Simplify.DI/Provider.DryIoc) container provider ([DryIOC](https://github.com/dadhi/DryIoc)).
 
 Another container providers available:
 * [Simplify.DI.Provider.SimpleInjector](https://github.com/SimplifyNet/Simplify/tree/master/src/Simplify.DI.Provider.SimpleInjector) ([SimpleInjector](https://simpleinjector.codeplex.com/)), Available at NuGet as [binary package](https://www.nuget.org/packages/Simplify.DI.Provider.SimpleInjector/)
