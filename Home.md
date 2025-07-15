@@ -1,29 +1,29 @@
-# Simplify libraries documentation
+# Simplify Libraries Documentation
 
 ## Dependency Injection
 
-* [Simplify.DI](https://github.com/SimplifyNet/Simplify/wiki/Simplify.DI) - A common interface for IOC containers. Decouples users and frameworks (that are based on Simplify.DI) from dependency on IOC containers. Disciplines and unifies dependencies registration, verification and objects creation.
+* [Simplify.DI](https://github.com/SimplifyNet/Simplify/wiki/Simplify.DI) - A common interface for IOC containers. Decouples users and frameworks (that are based on Simplify.DI) from dependency on IOC containers. Disciplines and unifies dependencies registration, verification, and object creation.
 
 ## Repositories & Databases
 
-* [Simplify.FluentNHibernate](https://github.com/SimplifyNet/Simplify/wiki/Simplify.FluentNHibernate) - FluentNHibernate easy configuration, session extensions and more.
+* [Simplify.FluentNHibernate](https://github.com/SimplifyNet/Simplify/wiki/Simplify.FluentNHibernate) - FluentNHibernate easy configuration, session extensions, and more.
 
 ## Schedulers
 
-* [Simplify.Scheduler](https://github.com/SimplifyNet/Simplify/wiki/Simplify.Scheduler) - A scheduler services framework with DI. Allows you to simply create applications which can work on schedule.
+* [Simplify.Scheduler](https://github.com/SimplifyNet/Simplify/wiki/Simplify.Scheduler) - A scheduler services framework with DI. Allows you to simply create applications that can work on schedule.
 
-* [Simplify.WindowsServices](https://github.com/SimplifyNet/Simplify/wiki/Simplify.WindowsServices) - A scheduler Windows Services framework with DI. Allows you to simply create Windows Service based applications which can work on schedule.
+* [Simplify.WindowsServices](https://github.com/SimplifyNet/Simplify/wiki/Simplify.WindowsServices) - A scheduler Windows Services framework with DI. Allows you to simply create Windows Service-based applications that can work on schedule.
 
 ## Main
 
 * [Simplify.Log](https://github.com/SimplifyNet/Simplify/wiki/Simplify.Log) - Simple file-based logger.
 * [Simplify.Mail](https://github.com/SimplifyNet/Simplify/wiki/Simplify.Mail) - SMTP mail sender with additional options and configuration.
-* [Simplify.Resources](https://github.com/SimplifyNet/Simplify/wiki/Simplify.Resources) - Package for getting localizable strings from assembly resource files.
-* [Simplify.System](https://github.com/SimplifyNet/Simplify/wiki/Simplify.System) - Classes to get assembly information and ambient context for wrapping `DateTime.Now`, `DateTime.UtcNow`, `DateTime.Today` properties, system extensions and more.
-* [Simplify.Templates](https://github.com/SimplifyNet/Simplify/wiki/Simplify.Templates) - Text templates engine with fluent-interfaces, localization and more.
+* [Simplify.Resources](https://github.com/SimplifyNet/Simplify/wiki/Simplify.Resources) - Package for retrieving localizable strings from assembly resource files.
+* [Simplify.System](https://github.com/SimplifyNet/Simplify/wiki/Simplify.System) - Classes to get assembly information and ambient context for wrapping `DateTime.Now`, `DateTime.UtcNow`, `DateTime.Today` properties, system extensions, and more.
+* [Simplify.Templates](https://github.com/SimplifyNet/Simplify/wiki/Simplify.Templates) - Text templates engine with fluent interfaces, localization, and more.
 
 ## Utility
 
 * [Simplify.Cryptography](https://github.com/SimplifyNet/Simplify/wiki/Simplify.Cryptography) - Cryptography functions.
-* [Simplify.Extensions](https://github.com/SimplifyNet/Simplify/wiki/Simplify.Extensions) - System classes extensions.
+* [Simplify.Extensions](https://github.com/SimplifyNet/Simplify/wiki/Simplify.Extensions) - System class extensions.
 * [Simplify.Xml](https://github.com/SimplifyNet/Simplify/wiki/Simplify.Xml) - XML extension functions and serializer.
