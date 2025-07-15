@@ -1,16 +1,15 @@
 # Simplify.Extensions Documentation
 
-Provides system classes extensions.
+> **Note:** This package content has been moved to the `Simplify.System` package. Please use `Simplify.System` for updated functionality.
 
-| :exclamation:  This package content has been moved to Simplify.System package. |
-|-----------------------------------------|
+Provides system classes extensions.
 
 > Available at NuGet as [binary package](https://www.nuget.org/packages/Simplify.Extensions/) and [source package](https://www.nuget.org/packages/Simplify.Extensions.Sources/)
 
 ### Bytes extensions
 
 ```csharp
-// Converts bytes array to astring.
+// Converts bytes array to a string.
 public static string GetString(this byte[] bytes);
 ```
 

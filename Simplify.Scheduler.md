@@ -8,9 +8,9 @@ Allows you to simply create applications which can work on schedule. Every user 
 
 > Available at NuGet as [binary package](https://www.nuget.org/packages/Simplify.Scheduler)
 
-## Principle of work
+## Principle of Work
 
-To use Simplify.Scheduler, you must create a class with the `Run` method in it and pass this class to the handler as a type parameter. The `Run` method will be invoked by the handler class (the handler types are listed below), this method will be your execution process root. An instance of your class will be created using the IOC `Simplify.DI` container, so you can register any types that your class depends on through `DIContainer.Current`, and they will be automatically resolved.
+To use Simplify.Scheduler, you must create a class with the `Run` method in it and pass this class to the handler as a type parameter. The `Run` method will be invoked by the handler class (the handler types are listed below). This method will be your execution process root. An instance of your class will be created using the IOC `Simplify.DI` container, so you can register any types that your class depends on through `DIContainer.Current`, and they will be automatically resolved.
 
 `Run` method can be one of the following:
 
@@ -18,9 +18,9 @@ To use Simplify.Scheduler, you must create a class with the `Run` method in it a
 - `Run(string serviceName)` if you want to access a service name.
 - `Run(IJobArgs args)` if you want to access a service name or startup parameters.
 
-Run method can be `void` or can return `Task` (can be used for async/await code).
+The `Run` method can be `void` or can return `Task` (can be used for async/await code).
 
-## Quick start
+## Quick Start
 
 There is a templates package available at nuget.org for Simplify.Scheduler.
 
@@ -30,7 +30,7 @@ Install `Simplify.ProjectsTemplates` templates package:
 dotnet new -i Simplify.ProjectsTemplates
 ```
 
-Create an initial Simplify.Scheduler based project:
+Create an initial Simplify.Scheduler-based project:
 
 ```console
 dotnet new simplify.scheduler -n HelloWorld
@@ -48,31 +48,30 @@ dotnet new simplify.scheduler -n HelloWorld
 
 ### MultitaskScheduler
 
-`MultitaskScheduler` class is best suited for multiple tasks services.
+`MultitaskScheduler` class is best suited for multiple task services.
 
 This is the same as `SingleTaskScheduler` but allows you to specify multiple working classes/methods.
 You can add multiple jobs with different timer intervals/crontab expressions.
 
-You can use single class with several methods, each specified method will be launched by the corresponding task (a new instance of the class will be created), or simply use several classes.
+You can use a single class with several methods, each specified method will be launched by the corresponding task (a new instance of the class will be created), or simply use several classes.
 
 [MultitaskScheduler working example](https://github.com/SimplifyNet/Simplify/tree/master/src/Simplify.Scheduler.IntegrationTester)
 
-## Setup a job schedule
+## Setup a Job Schedule
 
-You can specify timer intervals in seconds or just set the [Ncrontab](https://crontab.guru) expression for timer.
-If no settings specified in the configuration, then the timer will be executed once every minute.
-If both timer interval and crontab expression specified in the config, then the crontab expression will be used instead.
+You can specify timer intervals in seconds or just set the [Ncrontab](https://crontab.guru) expression for the timer.
+If no settings are specified in the configuration, then the timer will be executed once every minute.
+If both timer interval and crontab expression are specified in the config, then the crontab expression will be used instead.
 
 Multiple crontab expressions can be specified, for example: `30 14 * * *|45 1 * * *|0 12 * * Mon`
 
-The main way to setup a job is to pass configuration based on `Microsoft.Extensions.Configuration.IConfiguration`
+The main way to set up a job is to pass configuration based on `Microsoft.Extensions.Configuration.IConfiguration`.
 
 ### Example
 
 #### Program.cs
 
 ```csharp
-
 var configuration = new ConfigurationBuilder()
     .AddJsonFile("appsettings.json", false)
     .Build();
@@ -88,22 +87,22 @@ using(var handler = new SingleTaskScheduler<MyClass>(configuration))
     "JobSettings":
     {
         "CrontabExpression": "* * * * *",
-        "ProcessingInterval: 30
+        "ProcessingInterval": 30
     }
 }
 ```
 
-## Additional settings
+## Additional Settings
 
-| Option                    | default value                                                | Description                                                                                                                                  |
+| Option                    | Default Value                                                | Description                                                                                                                                  |
 | ------------------------- | ------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------- |
 | CleanupOnTaskFinish       | true                                                         | Execute GC.Collect(); after each "Run" method execution                                                                                      |
-| MaximumParallelTasksCount | 1 (so the only one task of the same job can exist at a time) | The maximum allowed parallel tasks of the same job (the new task will be create in parallel if previous task is not ended execution) |
+| MaximumParallelTasksCount | 1 (so only one task of the same job can exist at a time)     | The maximum allowed parallel tasks of the same job (a new task will be created in parallel if the previous task has not finished execution) |
 
-## Global exceptions catching which can be thrown when resolving instances by Simplify.DI in handler
+## Global Exception Handling
 
 `Simplify.Scheduler` can catch all exceptions thrown by user code.
-To receive such an event you should subscribe to handler OnException event.
+To receive such an event, you should subscribe to the handler's `OnException` event.
 
 ```csharp
 static void Main(string[] args)
@@ -144,7 +143,7 @@ static void Main(string[] args)
     DIContainer.Current.Register<MyClass>();
 
     using(var scheduler = new BasicScheduler<MyClass>())
-        scheduler.Start(args)
+        scheduler.Start(args);
 }
 ```
 
@@ -155,7 +154,7 @@ static void Main(string[] args)
 {
     DIContainer.Current.Register<MyClass>();
 
-    using(var scheduler = new SingleTaskScheduler<MyClass>)
+    using(var scheduler = new SingleTaskScheduler<MyClass>())
         scheduler.Start(args);
 }
 ```

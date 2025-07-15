@@ -2,8 +2,8 @@
 
 Provides:
 
-* `FluentConfiguration` class extensions which allows you to easily configure your data-base connection.
-* NHibernate `ISession` extensions which allows you to write queries with lambda expressions.
+* `FluentConfiguration` class extensions which allow you to easily configure your database connection.
+* NHibernate `ISession` extensions which allow you to write queries with lambda expressions.
 * `SchemaExporter`, `SchemaUpdater`
 
 > Available at NuGet as [binary package](https://www.nuget.org/packages/Simplify.FluentNHibernate/)
@@ -21,10 +21,7 @@ namespace MyApp.Database
         {
                 private readonly ISessionFactory _instance;
 
-                public ISessionFactory Instance
-                {
-                        get { return _instance; }
-                }
+                public ISessionFactory Instance => _instance;
 
                 public MyDbSessionFactoryBuilder(IConfiguration cfg, string configSectionName = "MyDatabaseConnectionSettings")
                 {
@@ -44,9 +41,9 @@ namespace MyApp.Database
     "MyDatabaseConnectionSettings":
     {
         "ServerName": "Server name",
-        "DataBaseName": "data-base name",
+        "DataBaseName": "database name",
         "UserName": "user name",
-        "UserPassword": "password",
+        "UserPassword": "password"
     }
 }
 ```
@@ -62,10 +59,7 @@ namespace MyApp.Database
         {
                 private readonly ISessionFactory _instance;
 
-                public ISessionFactory Instance
-                {
-                        get { return _instance; }
-                }
+                public ISessionFactory Instance => _instance;
 
                 public MyDbSessionFactoryBuilder(string configSectionName = "MyDatabaseConnectionSettings")
                 {
@@ -89,8 +83,7 @@ namespace MyApp.Database
 
         <MyDatabaseConnectionSettings>
                 <add key="ServerName" value="Server name" />
-                <add key="DataBaseName" value="data-base name" />
-
+                <add key="DataBaseName" value="database name" />
                 <add key="UserName" value="user name" />
                 <add key="UserPassword" value="password" />
         </MyDatabaseConnectionSettings>
@@ -116,12 +109,12 @@ namespace MyApp.Database
 | Option Name | Type | Description |
 | :----- | :----- | :-----  |
 | Port | int | Database port number |
-| ShowSql | bool | Executed SQL queries can be displayed (in the output specified in the `ShowSqlOutputType` parameter) by setting `ShowSql` option, default values is `false`|
-| ShowSqlOutputType | ShowSqlOutputType | Sets the executed SQL commands output type. Possible values: `Console`, `Trace`. Default value is: `Console`|
+| ShowSql | bool | Executed SQL queries can be displayed (in the output specified in the `ShowSqlOutputType` parameter) by setting `ShowSql` option, default value is `false` |
+| ShowSqlOutputType | ShowSqlOutputType | Sets the executed SQL commands output type. Possible values: `Console`, `Trace`. Default value is: `Console` |
 
 ## Custom NHibernate configuration
 
- Can be specified via lambda extension, for example, a custom dialect
+Can be specified via lambda extension, for example, a custom dialect:
 
 ```csharp
 configuration.InitializeFromConfigMsSql(configSectionName, c => c.Dialect<MsSql2012Dialect>());
@@ -133,7 +126,7 @@ configuration.InitializeFromConfigMsSql(configSectionName, c => c.Dialect<MsSql2
 
 ```csharp
 var user = session.GetSingleObject(x => x.Name == "FooName");
-var users = session.GetList(x => x.Name.StartWith("A"));
+var users = session.GetList(x => x.Name.StartsWith("A"));
 ```
 
 ## More examples [here](https://github.com/SimplifyNet/Simplify/tree/master/src/Examples)

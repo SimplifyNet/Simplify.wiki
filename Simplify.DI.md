@@ -2,25 +2,25 @@
 
 Decouples users and frameworks (that are based on Simplify.DI) from dependency on [IOC containers](https://en.wikipedia.org/wiki/Inversion_of_control). Instead of that, they will only depend on Simplify.DI interface.
 
-Disciplines and unifies dependencies registration, verification and objects creation.
+Disciplines and unifies dependencies registration, verification, and objects creation.
 
-Provides `DIContainer.Current` ambient context as centralized IOC container.
-Provides unified Interface for creation IOC container providers (wrappers) for IOC container frameworks.
+Provides `DIContainer.Current` ambient context as a centralized IOC container.
+Provides a unified interface for creating IOC container providers (wrappers) for IOC container frameworks.
 
-Using `DIContainer.Current` and respective container provider you can switch between any IOC container without rewriting your code and IOC container behavior change.
-Also as a centralized IOC container you can use it for building, for example, some framework which needs to use constructor injection and at the same time use it by that framework user (example using it in framework: [registration](https://github.com/SimplifyNet/Simplify.Web/blob/master/src/Simplify.Web/Bootstrapper/BaseBootstrapper.cs), [resolving with lifetime scope](https://github.com/SimplifyNet/AcspNet/blob/master/src/AcspNet/Owin/AcspNetOwinMiddleware.cs)).
+Using `DIContainer.Current` and respective container provider, you can switch between any IOC container without rewriting your code or changing IOC container behavior.
+Also, as a centralized IOC container, you can use it for building, for example, some framework which needs to use constructor injection and at the same time use it by that framework user.
 
 > Available at NuGet as [binary package](https://www.nuget.org/packages/Simplify.DI/)
 
-By default `DIContainer.Current` initialized with [`DryIocDIProvider`](https://github.com/SimplifyNet/Simplify/tree/master/src/Simplify.DI/Provider.DryIoc) container provider ([DryIOC](https://github.com/dadhi/DryIoc)).
+By default, `DIContainer.Current` is initialized with [`DryIocDIProvider`](https://github.com/SimplifyNet/Simplify/tree/master/src/Simplify.DI/Provider.DryIoc) container provider ([DryIOC](https://github.com/dadhi/DryIoc)).
 
-Another container providers available:
+Other container providers available:
 * [Simplify.DI.Provider.SimpleInjector](https://github.com/SimplifyNet/Simplify/tree/master/src/Simplify.DI.Provider.SimpleInjector) ([SimpleInjector](https://simpleinjector.codeplex.com/)), Available at NuGet as [binary package](https://www.nuget.org/packages/Simplify.DI.Provider.SimpleInjector/)
 * [Simplify.DI.Provider.CastleWindsor](https://github.com/SimplifyNet/Simplify/tree/master/src/Simplify.DI.Provider.CastleWindsor) ([CastleWindsor](http://www.castleproject.org/projects/windsor/)), Available at NuGet as [binary package](https://www.nuget.org/packages/Simplify.DI.Provider.CastleWindsor/)
 * [Simplify.DI.Provider.Microsoft.Extensions.DependencyInjection](https://github.com/SimplifyNet/Simplify/tree/master/src/Simplify.DI.Provider.Microsoft.Extensions.DependencyInjection) ([Dependency injection in ASP.NET Core](https://docs.microsoft.com/en-us/aspnet/core/fundamentals/dependency-injection)), Available at NuGet as [binary package](https://www.nuget.org/packages/Simplify.DI.Provider.Microsoft.Extensions.DependencyInjection/)
-* [Simplify.DI.Provider.Autofac](https://github.com/SimplifyNet/Simplify/tree/master/src/Simplify.DI.Provider.Autofac) ([Autofac](https://simpleinjector.codeplex.com/)), Available at NuGet as [binary package](https://www.nuget.org/packages/Simplify.DI.Provider.Autofac/)
+* [Simplify.DI.Provider.Autofac](https://github.com/SimplifyNet/Simplify/tree/master/src/Simplify.DI.Provider.Autofac) ([Autofac](https://autofac.org/)), Available at NuGet as [binary package](https://www.nuget.org/packages/Simplify.DI.Provider.Autofac/)
 
-Please create an issue, if you want another container provider.
+Please create an issue if you want another container provider.
 
 Main IOC container interface is [IDIContainerProvider](https://github.com/SimplifyNet/Simplify/blob/master/src/Simplify.DI/IDIContainerProvider.cs)
 

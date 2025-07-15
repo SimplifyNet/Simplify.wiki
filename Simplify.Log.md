@@ -1,18 +1,18 @@
 # Simplify.Log Documentation
 
-Provides `ILogger` interface and `Logger` class for file-based log.
+Provides `ILogger` interface and `Logger` class for file-based logging.
 
-With `Logger` you can write messages to a text log, including just some strings or exception data with full stack trace, line numbers and inner exceptions stack traces.
+With `Logger`, you can write messages to a text log, including simple strings or exception data with full stack trace, line numbers, and inner exceptions stack traces.
 
 > Available at NuGet as [binary package](https://www.nuget.org/packages/Simplify.Log/)
 
-Simple string log message example:
-```
+### Simple string log message example
+```plaintext
 [01.03.2014 18:24:11:330] Main : Hello world!!!
 ```
 
-Exception log message example:
-```
+### Exception log message example
+```plaintext
 [26.02.2014 13:39:00:023] NHibernate.Exceptions.GenericADOException : could not execute query
 [ select flightexcl0_.ID as ID5462_, flightexcl0_.FlightNumber as FlightNu2_5462_ from FlightsExcludeList flightexcl0_ ]
 [SQL: select flightexcl0_.ID as ID5462_, flightexcl0_.FlightNumber as FlightNu2_5462_ from FlightsExcludeList flightexcl0_]
@@ -51,48 +51,47 @@ Exception log message example:
 ```
 
 ### General usage
-`Logger.Default` ambient context provides default logger.
+`Logger.Default` ambient context provides a default logger.
 
-* By default, if no Logger configuration exist in config file, data will be written to `Logs.log` file in current directory (calling assembly location), or web-site root for APS.NET web-sites and WCF services, If a log file size will exceed a limit of 5 mb, then it will be cleaned.
+* By default, if no Logger configuration exists in the config file, data will be written to `Logs.log` file in the current directory (calling assembly location), or web-site root for ASP.NET web-sites and WCF services. If a log file size exceeds a limit of 5 MB, it will be cleaned.
 
-Writing a simple string to a log:
+#### Writing a simple string to a log
 ```csharp
 Logger.Default.Write("Hello world!!!");
 ```
 
-Writing an exception to a log:
+#### Writing an exception to a log
 ```csharp
 try
 {
-	...
+    ...
 }
 catch (Exception e)
 {
-	Logger.Default.Write(e);
+    Logger.Default.Write(e);
 }
 ```
 
-App.config configuration example:
-
+### App.config configuration example
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
 
 <configuration>
-	<configSections>
-		<section name="Logger" type="System.Configuration.NameValueSectionHandler, System, Version=1.0.5000.0,Culture=neutral, PublicKeyToken=b77a5c561934e089"/>
-	</configSections>
-	
-	<!-- Override log file name and use relative path by default -->
-	<Logger>
-		<add key="FileName" value="MyLog.log"/>
-	</Logger>
+    <configSections>
+        <section name="Logger" type="System.Configuration.NameValueSectionHandler, System, Version=1.0.5000.0,Culture=neutral, PublicKeyToken=b77a5c561934e089"/>
+    </configSections>
+
+    <!-- Override log file name and use relative path by default -->
+    <Logger>
+        <add key="FileName" value="MyLog.log"/>
+    </Logger>
 </configuration>
 ```
 
 ### Custom usage
 #### Custom initialization
-`Logger` can be instantiated with specified settings section in config file.
-Fo example, from MyLoggerSettings section in config file:
+`Logger` can be instantiated with a specified settings section in the config file.
+For example, from MyLoggerSettings section in the config file:
 ```csharp
 var logger = new Logger("MyLoggerSettings");
 ```
@@ -100,28 +99,28 @@ var logger = new Logger("MyLoggerSettings");
 <?xml version="1.0" encoding="UTF-8"?>
 
 <configuration>
-	<configSections>
-		<section name="MyLoggerSettings" type="System.Configuration.NameValueSectionHandler, System, Version=1.0.5000.0,Culture=neutral, PublicKeyToken=b77a5c561934e089"/>
-	</configSections>
-	
-	<!-- Override log file name and use relative path by default -->
-	<MyLoggerSettings>
-		<add key="FileName" value="MyLog.log"/>
-	</MyLoggerSettings>
+    <configSections>
+        <section name="MyLoggerSettings" type="System.Configuration.NameValueSectionHandler, System, Version=1.0.5000.0,Culture=neutral, PublicKeyToken=b77a5c561934e089"/>
+    </configSections>
+
+    <!-- Override log file name and use relative path by default -->
+    <MyLoggerSettings>
+        <add key="FileName" value="MyLog.log"/>
+    </MyLoggerSettings>
 </configuration>
 ```
 
 #### Custom configuration
 ```xml
-	<Logger>
-		<!-- Override log file name and use full path type -->
-		<add key="FileName" value="C:\Logs\MyApp.log"/>
-		<add key="PathType" value="FullPath"/>
+<Logger>
+    <!-- Override log file name and use full path type -->
+    <add key="FileName" value="C:\Logs\MyApp.log"/>
+    <add key="PathType" value="FullPath"/>
 
-		<!-- Maximum file size in KB -->
-		<add key="MaxFileSize" value="5000"/>
+    <!-- Maximum file size in KB -->
+    <add key="MaxFileSize" value="5000"/>
 
-		<!-- Sends a copy of a data written to the log file in to trace (visual Studio output window) -->
-		<add key="ShowTraceOutput" value="true"/>
-	</Logger>
+    <!-- Sends a copy of data written to the log file to trace (Visual Studio output window) -->
+    <add key="ShowTraceOutput" value="true"/>
+</Logger>
 ```

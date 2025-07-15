@@ -1,12 +1,12 @@
 # Simplify.Templates Documentation
 
-Provides `ITemplate` interface, `Template` class and `TemplateBuilder` class for working with text templates.
+Provides `ITemplate` interface, `Template` class, and `TemplateBuilder` class for working with text templates.
 
-With `Simplify.Templates` you can easily load text templates, localize them, insert data and get generated result.
+With `Simplify.Templates`, you can easily load text templates, localize them, insert data, and get the generated result.
 
 > Available at NuGet as [binary package](https://www.nuget.org/packages/Simplify.Templates/)
 
-## Quick start
+## Quick Start
 
 Load the template from a file located in the current assembly directory:
 
@@ -26,7 +26,7 @@ The `TestTemplate.tpl` file:
 </body>
 ```
 
-Setting a data into the template variables:
+Setting data into the template variables:
 
 ```csharp
 tpl.Set("SomeVariable", "footext");
@@ -34,7 +34,6 @@ tpl.Set("SomeVariable", "footext");
 tpl.Add("Items", "1")
     .Add("Items", "2")
     .Add("Items", "3");
-
 ```
 
 Getting the template text:
@@ -53,24 +52,24 @@ var str = tpl.Get();
 </body>
 ```
 
-## Another ways of template loading
+## Other Ways of Template Loading
 
-To choose how to load template use respective `TemplateBuilder` static methods:
+To choose how to load a template, use respective `TemplateBuilder` static methods:
 
 * Loading template from a string: `FromString("some string")`
 * Loading template from a file: `FromFile("D:\SomeDir\SomeFile.txt")`
-* Loading template from a file located in current assembly directory: `FromLocalFile("SomeFile.txt")`
-* Loading template from current assembly embedded resources by: `FromCurrentAssembly("FilePath.Filename.tpl") or FromCurrentAssembly("FilePath/Filename.tpl")`
-* Loading template from specified assembly embedded resources by: `FromAssembly("FilePath.Filename.tpl", myAssembly)`
+* Loading template from a file located in the current assembly directory: `FromLocalFile("SomeFile.txt")`
+* Loading template from current assembly embedded resources: `FromCurrentAssembly("FilePath.Filename.tpl") or FromCurrentAssembly("FilePath/Filename.tpl")`
+* Loading template from specified assembly embedded resources: `FromAssembly("FilePath.Filename.tpl", myAssembly)`
 
-## Template localization
+## Template Localization
 
-If you want a template to be localizable then you should create a xml file in the same directory as a template file.
+If you want a template to be localizable, create an XML file in the same directory as the template file.
 
-Files should be named like `FooTemplate.tpl.en.xml`, if a template file name is `FooTemplate.tpl`.
-For embedded templates it should be named like `FooTemplate.tpl-en.xml`.
+Files should be named like `FooTemplate.tpl.en.xml` if the template file name is `FooTemplate.tpl`.
+For embedded templates, it should be named like `FooTemplate.tpl-en.xml`.
 
-You can keep several files for each language, which you want to be localized, for example:
+You can keep several files for each language you want to localize, for example:
 
 ```html
 FooTemplate.tpl
@@ -82,16 +81,16 @@ FooTemplate.tpl.ru.xml
 Localization file `FooTemplate.tpl.de.xml` example:
 
 ```xml
-<?xml version="1.0" encoding="utf-8"?>`
+<?xml version="1.0" encoding="utf-8"?>
 <items>
     <item name="LocalizableVariable" value="Test" />
 </items>
 ```
 
-Localization file `FooTemplate.tpl.en.xml` example
+Localization file `FooTemplate.tpl.en.xml` example:
 
 ```xml
-<?xml version="1.0" encoding="utf-8"?>`
+<?xml version="1.0" encoding="utf-8"?>
 <items>
     <item name="LocalizableVariable" value="Test default" />
     <item name="LocalizableVariable2">
@@ -110,13 +109,13 @@ Template file `FooTemplate.tpl` example:
 </body>
 ```
 
-To perform localization use respective fluent methods: `Localizable`, `LocalizableFromCurrentThreadLanguage`
+To perform localization, use respective fluent methods: `Localizable`, `LocalizableFromCurrentThreadLanguage`.
 
-There are two language code parameters, first is the current language, and seconds is the default language.
+There are two language code parameters: the current language and the default language.
 
-At the time when a template builds, the current language localization file will be inserted into the template, after that the default localization file will be inserted. If some localizable values are not exist in the current localization file, then they will be inserted from the default localization file.
+At the time the template builds, the current language localization file will be inserted into the template, followed by the default localization file. If some localizable values do not exist in the current localization file, they will be inserted from the default localization file.
 
-To use `Thread.CurrentThread.CurrentCulture.TwoLetterISOLanguageName` language code as the current language code use `LocalizableFromCurrentThreadLanguage` method.
+To use `Thread.CurrentThread.CurrentCulture.TwoLetterISOLanguageName` as the current language code, use the `LocalizableFromCurrentThreadLanguage` method.
 
 Output example:
 
@@ -139,7 +138,7 @@ var str = tpl.Get();
 </body>
 ```
 
-## Building items list example
+## Building Items List Example
 
 The `MasterTemplate.tpl` file:
 
@@ -159,7 +158,7 @@ The `FooLinkItem.tpl` file:
 The `FooLinkItem.tpl.en.xml` file:
 
 ```xml
-<?xml version="1.0" encoding="utf-8"?>`
+<?xml version="1.0" encoding="utf-8"?>
 <items>
     <item name="MyLinkLabel" value="My item" />
 </items>
@@ -175,7 +174,7 @@ class MyItem
 
 ...
 
-var items = new List<MyItem> { {ID = 1}, {ID = 2}, {ID = 3}};
+var items = new List<MyItem> { new MyItem {ID = 1}, new MyItem {ID = 2}, new MyItem {ID = 3} };
 
 var tpl = TemplateBuilder
     .FromFile("Templates/MasterTemplate.tpl")
@@ -207,7 +206,7 @@ var str = tpl.Get();
 </body>
 ```
 
-## Model binding example
+## Model Binding Example
 
 The `MyTemplate.tpl` file:
 
@@ -247,5 +246,5 @@ var str = tpl.Get();
 ```html
 Foo
 5
-09.13.2014
+13.09.2014
 ```

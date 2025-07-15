@@ -4,40 +4,40 @@ Provides classes to get assembly information and ambient context for wrapping `D
 
 > Available at NuGet as [binary package](https://www.nuget.org/packages/Simplify.System/) and [source package](https://www.nuget.org/packages/Simplify.System.Sources/)
 
-## Getting assembly information
+## Getting Assembly Information
 
 Provides `IAssemblyInfo` interface and `AssemblyInfo` class to get assembly information.
 
-With `AssemblyInfo` you can get assembly version, product name, description, copyright, company name information.
+With `AssemblyInfo`, you can get assembly version, product name, description, copyright, and company name information.
 
-### General usage
+### General Usage
 
-`AssemblyInfo.Entry` static ambient context provides information about Entry assembly.
+`AssemblyInfo.Entry` static ambient context provides information about the entry assembly.
 
-### Custom usage
+### Custom Usage
 
 `AssemblyInfo` can be instantiated to get specified assembly information:
 
 ```csharp
- var assemblyInfo = new AssemblyInfo(Assembly.GetAssembly(typeof(SomeClass)));
+var assemblyInfo = new AssemblyInfo(Assembly.GetAssembly(typeof(SomeClass)));
 ```
 
 ## Mocking DateTime.Now, DateTime.UtcNow, DateTime.Today
 
 Provides `ITimeProvider` interface and `TimeProvider` class for mocking and using `DateTime.Now`, `DateTime.UtcNow`, `DateTime.Today` properties.
 
-With `TimeProvider.Current` ambient context you can easily get actual `DateTime.Now`, `DateTime.UtcNow`, `DateTime.Today` properties or mock them when you want.
+With `TimeProvider.Current` ambient context, you can easily get actual `DateTime.Now`, `DateTime.UtcNow`, `DateTime.Today` properties or mock them when needed.
 
-By default `TimeProvider.Current` initialized with SystemTimeProvider class which wraps system `DateTime.Now`, `DateTime.UtcNow`, `DateTime.Today` properties.
+By default, `TimeProvider.Current` is initialized with the `SystemTimeProvider` class, which wraps system `DateTime.Now`, `DateTime.UtcNow`, `DateTime.Today` properties.
 
-### Usage example
+### Usage Example
 
 ```csharp
 // Will return actual DateTime.Now
- var currentTime = TimeProvider.Current.Now;
+var currentTime = TimeProvider.Current.Now;
 ```
 
-### Mocking example with Moq
+### Mocking Example with Moq
 
 ```csharp
 var fakeTimeProvider = new Mock<ITimeProvider>();
@@ -50,33 +50,33 @@ var time = TimeProvider.Current.Now;
 
 ## System Classes Extensions
 
-### Bytes extensions
+### Bytes Extensions
 
 ```csharp
-// Converts bytes array to astring.
+// Converts a byte array to a string.
 public static string GetString(this byte[] bytes);
 ```
 
-### Double extensions
+### Double Extensions
 
 ```csharp
-// Checking what two double values most likely the same ( the difference between values is less than Epsilon)
+// Checks whether two double values are approximately the same (the difference between values is less than Epsilon).
 public static bool AreSameAs(this double a, double b);
 ```
 
-### String extensions
+### String Extensions
 
 ```csharp
-// Convert string to the bytes array.
+// Converts a string to a byte array.
 public static byte[] ToBytesArray(this string str);
 
-// Converts the specified string representation of a date and time to its DateTime? equivalent using the specified format, invariant culture format information. The format of the string representation must match at least one of the specified formats exactly. The method returns a value if the conversion succeeded otherwise null
+// Converts the specified string representation of a date and time to its DateTime? equivalent using the specified format, invariant culture format information. The format of the string representation must match at least one of the specified formats exactly. The method returns a value if the conversion succeeded; otherwise, null.
 public static DateTime? TryToDateTimeExact(this string s, string format);
 ```
 
-### DateTime extensions
+### DateTime Extensions
 
 ```csharp
-// Removes milliseconds from the DateTime
+// Removes milliseconds from the DateTime.
 public static DateTime TrimMilliseconds(this DateTime dt);
 ```
