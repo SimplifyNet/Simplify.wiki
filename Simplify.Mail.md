@@ -43,7 +43,7 @@ mailSender.Send("mymail@somedomain.com", "mailrecepient@somedomain.com", "Some p
 ## Multiple recepients, carbon copy recipients and attachements
 
 ```csharp
-MailSender.Send("mymail@somedomain.com", new List<string> { "address1@somedomain.com", "address2@somedomain.com" }, new List<string> { "address3@somedomain.com", "address4@somedomain.com" },
+mailSender.Send("mymail@somedomain.com", new List<string> { "address1@somedomain.com", "address2@somedomain.com" }, new List<string> { "address3@somedomain.com", "address4@somedomain.com" },
 				"Mail subject!", "Mail message, can be full HTML page", null,
 				new Attachment(ms, "Attachement title.xls", "application/vnd.ms-excel"));
 ```
