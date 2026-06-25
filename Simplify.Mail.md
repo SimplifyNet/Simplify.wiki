@@ -29,8 +29,8 @@ new MailSender(config).Send("mymail@somedomain.com", "mailrecepient@somedomain.c
 
 ## Anti-Spam filter
 
-Mail sender includes anti-spam message pool, which is ON by default and default pool message life time is 120 min.
-Whenever message is sending via `MailSender`, it's body will be added to anti-spam pool. At the next time, when another message with the same body is sent in next 120 minutes after first message is sent then the message will not be sent. It is useful, for example, if you have some windows service, which is doing some processing every minute and so on, and it is started to throwing same exceptions every minute, then the `MailSender` will prevent it from spamming.
+Mail sender includes anti-spam message pool, which is ON by default and default pool message life time is 125 min.
+Whenever message is sending via `MailSender`, it's body will be added to anti-spam pool. At the next time, when another message with the same body is sent in next 125 minutes after first message is sent then the message will not be sent. It is useful, for example, if you have some windows service, which is doing some processing every minute and so on, and it is started to throwing same exceptions every minute, then the `MailSender` will prevent it from spamming.
 Anti-spam pool can be turned off via configuration.
 
 You can specify body for anti-spam pool checking separately from mail message body. For example, if you have some "current time" information in your body, which will be changing every time message sends, and anyway your want to use anti-spam pool, then you can provide that message body without time information as separated parameter, for example:
@@ -42,10 +42,20 @@ mailSender.Send("mymail@somedomain.com", "mailrecepient@somedomain.com", "Some p
 
 ## Multiple recepients, carbon copy recipients and attachements
 
+Attachments are passed as `MimeKit.MimeEntity` instances (e.g. `MimePart`):
+
 ```csharp
+using MimeKit;
+
+var attachment = new MimePart("application", "vnd.ms-excel")
+{
+	Content = new MimeContent(ms),
+	FileName = "Attachement title.xls"
+};
+
 mailSender.Send("mymail@somedomain.com", new List<string> { "address1@somedomain.com", "address2@somedomain.com" }, new List<string> { "address3@somedomain.com", "address4@somedomain.com" },
 				"Mail subject!", "Mail message, can be full HTML page", null,
-				new Attachment(ms, "Attachement title.xls", "application/vnd.ms-excel"));
+				attachment);
 ```
 
 ## Send message to recipients separately

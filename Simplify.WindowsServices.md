@@ -309,8 +309,8 @@ _Note: you can specify any user, for example: domain user as "YourDomain\UserNam
         <!-- Execute GC.Collect(); after each "Run" method execution (default value is: true) -->
         <add key="CleanupOnTaskFinish" value="true" />
 
-        <!-- The maximum allowed paraller tasks of the same job (the new task will be create in paraller if previous task is not ended execution). (default value is: 1, so the only one task of the same job can exist at a time) -->
-        <add key="MaximumParallerTasksCount" value="2" />
+        <!-- The maximum allowed parallel tasks of the same job (the new task will be created in parallel if previous task is not ended execution). (default value is: 1, so the only one task of the same job can exist at a time) -->
+        <add key="MaximumParallelTasksCount" value="2" />
     </ServiceSettings>
 </configuration>
 ```

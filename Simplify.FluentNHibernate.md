@@ -4,7 +4,7 @@ Provides:
 
 * `FluentConfiguration` class extensions which allow you to easily configure your database connection.
 * NHibernate `ISession` extensions which allow you to write queries with lambda expressions.
-* `SchemaExporter`, `SchemaUpdater`
+* `FluentConfiguration` extensions for schema management (`ExportSchema`, `UpdateSchema`).
 
 > Available at NuGet as [binary package](https://www.nuget.org/packages/Simplify.FluentNHibernate/)
 

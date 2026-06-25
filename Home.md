@@ -24,6 +24,5 @@
 
 ## Utility
 
-* [Simplify.Cryptography](https://github.com/SimplifyNet/Simplify/wiki/Simplify.Cryptography) - Cryptography functions.
 * [Simplify.Extensions](https://github.com/SimplifyNet/Simplify/wiki/Simplify.Extensions) - System class extensions.
 * [Simplify.Xml](https://github.com/SimplifyNet/Simplify/wiki/Simplify.Xml) - XML extension functions and serializer.

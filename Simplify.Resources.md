@@ -24,9 +24,9 @@ var rst = new ResourcesStringTable(Assembly.GetAssembly(typeof(MyType)), "Progra
 var str = rst["FooString"];
 ```
 
-Specify a resource base name (if the default namespace does not match the assembly name):
+Specify a resources root name via the third `baseName` parameter (the assembly name is used by default; override it when the resources root name does not match the assembly name):
 
 ```csharp
-var rst = new ResourcesStringTable(Assembly.GetAssembly(typeof(MyType)), "ProgramResources", "YourDefaultNamespace");
+var rst = new ResourcesStringTable(Assembly.GetAssembly(typeof(MyType)), "ProgramResources", "YourResourcesRootName");
 var str = rst["FooString"];
 ```

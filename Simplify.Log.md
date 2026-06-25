@@ -51,13 +51,21 @@ With `Logger`, you can write messages to a text log, including simple strings or
 ```
 
 ### General usage
-`Logger.Default` ambient context provides a default logger.
 
-* By default, if no Logger configuration exists in the config file, data will be written to `Logs.log` file in the current directory (calling assembly location), or web-site root for ASP.NET web-sites and WCF services. If a log file size exceeds a limit of 5 MB, it will be cleaned.
+`Logger` (implementing `ILogger`, namespace `Simplify.Log`) is instantiated directly, optionally with configuration.
+
+* When created with default parameters, data is written to a `Logs.log` file using a relative path (calling assembly location). If a log file size exceeds the limit (5000 KB ≈ 5 MB by default), it will be cleaned.
+
+#### Creating a logger with default settings
+```csharp
+using Simplify.Log;
+
+ILogger logger = new Logger();
+```
 
 #### Writing a simple string to a log
 ```csharp
-Logger.Default.Write("Hello world!!!");
+logger.Write("Hello world!!!");
 ```
 
 #### Writing an exception to a log
@@ -68,59 +76,59 @@ try
 }
 catch (Exception e)
 {
-    Logger.Default.Write(e);
+    logger.Write(e);
 }
 ```
 
-### App.config configuration example
-```xml
-<?xml version="1.0" encoding="UTF-8"?>
-
-<configuration>
-    <configSections>
-        <section name="Logger" type="System.Configuration.NameValueSectionHandler, System, Version=1.0.5000.0,Culture=neutral, PublicKeyToken=b77a5c561934e089"/>
-    </configSections>
-
-    <!-- Override log file name and use relative path by default -->
-    <Logger>
-        <add key="FileName" value="MyLog.log"/>
-    </Logger>
-</configuration>
-```
+`WriteWeb(Exception e)` writes the same data but returns it formatted with HTML line breaks (`<br />`). The `Generate` / `GenerateWeb` methods build the same formatted message text without writing it to the file.
 
 ### Custom usage
-#### Custom initialization
-`Logger` can be instantiated with a specified settings section in the config file.
-For example, from MyLoggerSettings section in the config file:
+
+#### Initialization with parameters
+The parameterized constructor lets you override the defaults directly:
 ```csharp
-var logger = new Logger("MyLoggerSettings");
-```
-```xml
-<?xml version="1.0" encoding="UTF-8"?>
-
-<configuration>
-    <configSections>
-        <section name="MyLoggerSettings" type="System.Configuration.NameValueSectionHandler, System, Version=1.0.5000.0,Culture=neutral, PublicKeyToken=b77a5c561934e089"/>
-    </configSections>
-
-    <!-- Override log file name and use relative path by default -->
-    <MyLoggerSettings>
-        <add key="FileName" value="MyLog.log"/>
-    </MyLoggerSettings>
-</configuration>
+// public Logger(int maxFileSize = 5000, string fileName = "Logs.log",
+//               LoggerPathType pathType = LoggerPathType.Relative, bool showTraceOutput = false)
+var logger = new Logger(
+    maxFileSize: 5000,
+    fileName: @"C:\Logs\MyApp.log",
+    pathType: LoggerPathType.FullPath,
+    showTraceOutput: true);
 ```
 
-#### Custom configuration
-```xml
-<Logger>
-    <!-- Override log file name and use full path type -->
-    <add key="FileName" value="C:\Logs\MyApp.log"/>
-    <add key="PathType" value="FullPath"/>
+`LoggerPathType` is an enum with two values: `Relative` (default, relative to the calling assembly location) and `FullPath` (the file name is treated as an absolute path).
 
-    <!-- Maximum file size in KB -->
-    <add key="MaxFileSize" value="5000"/>
+#### Initialization from configuration
+`Logger` can be created from an `IConfiguration`. By default it reads the `Logger` section; a different section name can be passed as the second argument:
+```csharp
+using Microsoft.Extensions.Configuration;
+using Simplify.Log;
 
-    <!-- Sends a copy of data written to the log file to trace (Visual Studio output window) -->
-    <add key="ShowTraceOutput" value="true"/>
-</Logger>
+var config = new ConfigurationBuilder()
+            .AddJsonFile("appsettings.json")
+            .Build();
+
+// Reads the "Logger" section by default
+var logger = new Logger(config);
+
+// Or specify a custom section name
+var customLogger = new Logger(config, "MyLoggerSettings");
 ```
+
+```json
+{
+    "Logger": {
+        // Override log file name and use full path type
+        "FileName": "C:\\Logs\\MyApp.log",
+        "PathType": "FullPath",
+
+        // Maximum file size in KB
+        "MaxFileSize": "5000",
+
+        // Sends a copy of data written to the log file to trace (Visual Studio output window)
+        "ShowTraceOutput": "true"
+    }
+}
+```
+
+All configuration keys (`FileName`, `MaxFileSize`, `PathType`, `ShowTraceOutput`) are optional; omitted keys fall back to the defaults above.

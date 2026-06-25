@@ -112,9 +112,9 @@ static void Main(string[] args)
     ...
 }
 
-static void OnException(ServiceExceptionArgs args)
+static void OnException(SchedulerExceptionArgs args)
 {
-    Console.Write(args.ServiceName);
+    Console.Write(args.AppName);
     Console.Write(args.Exception.Message);
 }
 ```
@@ -149,12 +149,18 @@ static void Main(string[] args)
 
 ### SingleTaskScheduler
 
+`SingleTaskScheduler<T>` requires an `IConfiguration` instance.
+
 ```csharp
 static void Main(string[] args)
 {
     DIContainer.Current.Register<MyClass>();
 
-    using(var scheduler = new SingleTaskScheduler<MyClass>())
+    var configuration = new ConfigurationBuilder()
+        .AddJsonFile("appsettings.json", false)
+        .Build();
+
+    using(var scheduler = new SingleTaskScheduler<MyClass>(configuration))
         scheduler.Start(args);
 }
 ```
