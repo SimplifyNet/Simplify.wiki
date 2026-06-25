@@ -7,6 +7,12 @@
 ## Repositories & Databases
 
 * [Simplify.FluentNHibernate](https://github.com/SimplifyNet/Simplify/wiki/Simplify.FluentNHibernate) - FluentNHibernate easy configuration, session extensions, and more.
+* [Simplify.Repository](https://github.com/SimplifyNet/Simplify/wiki/Simplify.Repository) - Repository and Unit of Work abstractions with Entity Framework Core and FluentNHibernate implementations.
+
+## Messaging & Processing
+
+* [Simplify.Bus](https://github.com/SimplifyNet/Simplify/wiki/Simplify.Bus) - Lightweight async message bus (commands, queries, events) with a behavior pipeline and DI integration.
+* [Simplify.Pipelines](https://github.com/SimplifyNet/Simplify/wiki/Simplify.Pipelines) - Conveyor-based pipeline processing of items through sequential stages (sync and async).
 
 ## Schedulers
 
@@ -24,5 +30,4 @@
 
 ## Utility
 
-* [Simplify.Extensions](https://github.com/SimplifyNet/Simplify/wiki/Simplify.Extensions) - System class extensions.
 * [Simplify.Xml](https://github.com/SimplifyNet/Simplify/wiki/Simplify.Xml) - XML extension functions and serializer.
