@@ -3,10 +3,13 @@
 ## Dependency Injection
 
 * [Simplify.DI](https://github.com/SimplifyNet/Simplify/wiki/Simplify.DI) - A common interface for IOC containers. Decouples users and frameworks (that are based on Simplify.DI) from dependency on IOC containers. Disciplines and unifies dependencies registration, verification, and object creation.
+* [Simplify.DI.Microsoft.AspNetCore](https://github.com/SimplifyNet/Simplify/wiki/Simplify.DI.Microsoft.AspNetCore) - Simplify.DI integration for ASP.NET Core.
+* [Simplify.DI.Wcf](https://github.com/SimplifyNet/Simplify/wiki/Simplify.DI.Wcf) - Simplify.DI integration for WCF.
 
 ## Repositories & Databases
 
 * [Simplify.FluentNHibernate](https://github.com/SimplifyNet/Simplify/wiki/Simplify.FluentNHibernate) - FluentNHibernate easy configuration, session extensions, and more.
+* [Simplify.EntityFramework](https://github.com/SimplifyNet/Simplify/wiki/Simplify.EntityFramework) - Entity Framework Core connection configuration and connection string building from Simplify-style settings.
 * [Simplify.Repository](https://github.com/SimplifyNet/Simplify/wiki/Simplify.Repository) - Repository and Unit of Work abstractions with Entity Framework Core and FluentNHibernate implementations.
 
 ## Messaging & Processing
@@ -31,3 +34,10 @@
 ## Utility
 
 * [Simplify.Xml](https://github.com/SimplifyNet/Simplify/wiki/Simplify.Xml) - XML extension functions and serializer.
+* [Simplify.String](https://github.com/SimplifyNet/Simplify/wiki/Simplify.String) - String operations and validation helper functions.
+* [Simplify.IO](https://github.com/SimplifyNet/Simplify/wiki/Simplify.IO) - IO helper functions for files, built on System.IO.Abstractions.
+
+## UI
+
+* [Simplify.Windows.Forms](https://github.com/SimplifyNet/Simplify/wiki/Simplify.Windows.Forms) - Additional System.Windows.Forms controls, validators, and helpers.
+* [Simplify.Wpf](https://github.com/SimplifyNet/Simplify/wiki/Simplify.Wpf) - WPF PresentationFramework extensions, including thread-safe observable collections.
