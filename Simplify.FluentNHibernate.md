@@ -95,7 +95,7 @@ namespace MyApp.Database
 | Database type | Method | Comment |
 | :----- | :----- |:----- |
 | Microsoft SQL Server | InitializeFromConfigMsSql | Connection using `System.Data.SqlClient` (`System.Data` under .NET framework) managed driver |
-| Microsoft SQL Server | InitializeFromConfigMsSqlMicrosoftDriver | Connection using `Microsoft.Data.SqlClient` managed driver |
+| Microsoft SQL Server | InitializeFromConfigMsSqlMicrosoftDriver | Connection using `Microsoft.Data.SqlClient` managed driver (supports `Encrypt`/`TrustServerCertificate` settings) |
 | MySQL | InitializeFromConfigMySql | Connection using `MySql.Data` managed driver |
 | PostgreSQL | InitializeFromConfigPostgreSql | Connection using `Npgsql` managed driver |
 | Oracle | InitializeFromConfigOracleOdpNet | Connection using `Oracle.ManagedDataAccess` managed driver (_recommended for Oracle_) |
@@ -109,6 +109,8 @@ namespace MyApp.Database
 | Option Name | Type | Description |
 | :----- | :----- | :-----  |
 | Port | int | Database port number |
+| Encrypt | bool | Whether the connection should be encrypted (supported by `InitializeFromConfigMsSqlMicrosoftDriver`) |
+| TrustServerCertificate | bool | Whether to trust the server certificate without validation (supported by `InitializeFromConfigMsSqlMicrosoftDriver`) |
 | ShowSql | bool | Executed SQL queries can be displayed (in the output specified in the `ShowSqlOutputType` parameter) by setting `ShowSql` option, default value is `false` |
 | ShowSqlOutputType | ShowSqlOutputType | Sets the executed SQL commands output type. Possible values: `Console`, `Trace`. Default value is: `Console` |
 
