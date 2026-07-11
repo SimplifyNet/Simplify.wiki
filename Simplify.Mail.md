@@ -33,6 +33,14 @@ Mail sender includes anti-spam message pool, which is ON by default and default 
 Whenever message is sending via `MailSender`, it's body will be added to anti-spam pool. At the next time, when another message with the same body is sent in next 125 minutes after first message is sent then the message will not be sent. It is useful, for example, if you have some windows service, which is doing some processing every minute and so on, and it is started to throwing same exceptions every minute, then the `MailSender` will prevent it from spamming.
 Anti-spam pool can be turned off via configuration.
 
+The pool has a configurable maximum item limit (default 10 000) to prevent memory exhaustion. When the limit is reached, the oldest entries are evicted automatically.
+
+You can replace the default pool implementation globally:
+
+```csharp
+MailSender.DefaultAntiSpamPool = new AntiSpamPool(maxItems: 5000);
+```
+
 You can specify body for anti-spam pool checking separately from mail message body. For example, if you have some "current time" information in your body, which will be changing every time message sends, and anyway your want to use anti-spam pool, then you can provide that message body without time information as separated parameter, for example:
 
 ```csharp
@@ -40,7 +48,7 @@ var message = "Some problem was happened at: ";
 mailSender.Send("mymail@somedomain.com", "mailrecepient@somedomain.com", "Some problem was happened at: ", message + DateTime.Now, message);
 ```
 
-## Multiple recepients, carbon copy recipients and attachements
+## Multiple recipients, carbon copy recipients, BCC recipients and attachments
 
 Attachments are passed as `MimeKit.MimeEntity` instances (e.g. `MimePart`):
 
@@ -53,9 +61,13 @@ var attachment = new MimePart("application", "vnd.ms-excel")
 	FileName = "Attachement title.xls"
 };
 
-mailSender.Send("mymail@somedomain.com", new List<string> { "address1@somedomain.com", "address2@somedomain.com" }, new List<string> { "address3@somedomain.com", "address4@somedomain.com" },
-				"Mail subject!", "Mail message, can be full HTML page", null,
-				attachment);
+mailSender.Send("mymail@somedomain.com",
+	new List<string> { "address1@somedomain.com", "address2@somedomain.com" },
+	new List<string> { "address3@somedomain.com", "address4@somedomain.com" },
+	"Mail subject!", "Mail message, can be full HTML page",
+	bodyForAntiSpam: null,
+	bccAddresses: new List<string> { "bcc@somedomain.com" },
+	attachment);
 ```
 
 ## Send message to recipients separately
@@ -79,6 +91,10 @@ mailSender.SendSeparately("mymail@somedomain.com", new List<string> { "address1@
     }
 }
 ```
+
+## Thread safety
+
+`MailSender` is thread-safe. SMTP client access is serialized with a `SemaphoreSlim`, allowing safe singleton registration. The anti-spam pool uses its own lock for cross-instance deduplication.
 
 ## Migration Notes from v1 to v2
 
