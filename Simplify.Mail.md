@@ -87,10 +87,64 @@ mailSender.SendSeparately("mymail@somedomain.com", new List<string> { "address1@
       "SmtpServerPortNumber": "25",
       "AntiSpamMessagesPoolOn": "true",
       "AntiSpamPoolMessageLifeTime": "120",
-      "EnableSsl": "true"
+      "EnableSsl": "true",
+      "SecureSocketOptions": "None"
     }
 }
 ```
+
+## Connection Security
+
+The SMTP connection security is controlled by two settings:
+
+| Setting | Type | Description |
+|---|---|---|
+| `EnableSsl` | `bool` | When `true`, requires TLS via STARTTLS. When `false` (default), uses opportunistic STARTTLS (`StartTlsWhenAvailable`). |
+| `SecureSocketOptions` | `string?` | Explicitly sets MailKit's `SecureSocketOptions`. When present, overrides `EnableSsl`. |
+
+### SecureSocketOptions values
+
+| Value | Behavior |
+|---|---|
+| `None` | No encryption — explicit non-TLS connection |
+| `Auto` | Automatically selects the most secure option |
+| `SslOnConnect` | TLS immediately on connect (port 465) |
+| `StartTls` | Requires TLS via STARTTLS |
+| `StartTlsWhenAvailable` | Opportunistic STARTTLS (default fallback) |
+
+### Examples
+
+**Explicit non-TLS (no encryption at all):**
+
+```json
+{
+  "MailSenderSettings": {
+    "SmtpServerAddress": "localhost",
+    "SmtpServerPortNumber": 25,
+    "SecureSocketOptions": "None"
+  }
+}
+```
+
+**Explicit non-TLS via constructor:**
+
+```csharp
+new MailSender("localhost", 25, null, null, secureSocketOptions: SecureSocketOptions.None);
+```
+
+**Implicit TLS on port 465:**
+
+```json
+{
+  "MailSenderSettings": {
+    "SmtpServerAddress": "smtp.example.com",
+    "SmtpServerPortNumber": 465,
+    "SecureSocketOptions": "SslOnConnect"
+  }
+}
+```
+
+> **Note:** `SecureSocketOptions` completely replaces the `EnableSsl` logic when set. When it is `null` (not configured), the legacy `EnableSsl` boolean determines the behavior.
 
 ## Thread safety
 
